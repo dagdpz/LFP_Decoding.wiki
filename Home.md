@@ -89,22 +89,22 @@ Example:
 
 ***
 
-**`lfp_tfa_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_tfa_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_tfa_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_tfa_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
+**`lfp_decode_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'lfp_decode_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'lfp_decode_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  lfp_decode_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
 
 Examples (use any one):
         
-        lfp_tfa_cfg.process_LFP = false; %do not compute time frequency histograms, noise detection and baseline power calculation
-        lfp_tfa_cfg.process_LFP = true; %compute time frequency histograms, noise detection and baseline power calculation
+        lfp_decode_cfg.process_LFP = false; %do not compute time frequency histograms, noise detection and baseline power calculation
+        lfp_decode_cfg.process_LFP = true; %compute time frequency histograms, noise detection and baseline power calculation
 
 ***
 
-**`lfp_tfa_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `lfp_tfa_cfg.process_LFP = false`. 
+**`lfp_decode_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `lfp_decode_cfg.process_LFP = false`. 
 
 Example: 
         
-        lfp_tfa_cfg.proc_lfp_folder = [];
-        if ~lfp_tfa_cfg.process_LFP
-            lfp_tfa_cfg.proc_lfp_folder = ...
+        lfp_decode_cfg.proc_lfp_folder = [];
+        if ~lfp_decode_cfg.process_LFP
+            lfp_decode_cfg.proc_lfp_folder = ...
                 'Y:\Personal\Sarath\Results\LFP_TFA_Results\Linus_inactivation\Processed LFP';
         end
 
@@ -114,7 +114,7 @@ Example:
 
 Examples (use any one):
         
-        lfp_decode_cfg.read_decode_LFP = false; %Read the LFP data to be decoded from lfp_tfa_cfg.proc_lfp_folder
+        lfp_decode_cfg.read_decode_LFP = false; %Read the LFP data to be decoded from lfp_decode_cfg.proc_lfp_folder
         lfp_decode_cfg.read_decode_LFP = true; %Reuse the data in lfp_decode_cfg.decode_lfp_file for decoding
 
 ***
@@ -283,22 +283,22 @@ Example (use any one):
     lfp_decode_cfg.analyses = {'lfp_tfs', 'raw_lfp'};
 
 *** 
-**`lfp_tfa_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_tfa_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. This field is not used in analysis for now, but kept for compatibility with the LFP pipeline. Please see LFP analysis pipeline wiki for more information on this setting and how it is used in LFP analysis. 
+**`lfp_decode_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `lfp_decode_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. This field is not used in analysis for now, but kept for compatibility with the LFP pipeline. Please see LFP analysis pipeline wiki for more information on this setting and how it is used in LFP analysis. 
 
 Example:
 
-        lfp_tfa_cfg.ref_hemisphere = 'R'; 
+        lfp_decode_cfg.ref_hemisphere = 'R'; 
 
 ***
-**`lfp_tfa_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use)
+**`lfp_decode_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use)
 
 Example:
 
-        lfp_tfa_cfg.random_seed = rng; %random number generator used to set random seed
+        lfp_decode_cfg.random_seed = rng; %random number generator used to set random seed
 
 ***
 
-**`lfp_tfa_cfg.analyse_states`** - define the time windows arounds the state onsets from where LFP data has to be used for decoding
+**`lfp_decode_cfg.analyse_states`** - define the time windows arounds the state onsets from where LFP data has to be used for decoding
 
   This field must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one state and contain 
   following elements
@@ -312,7 +312,7 @@ Example:
 
   Example usage: 
 
-        lfp_tfa_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9; ...
+        lfp_decode_cfg.analyse_states = {lfp_tfa_states.CUE_ON,    'Cue',      -0.5,   0.9; ...
                                       lfp_tfa_states.REA_INI,   'Reach',    -0.4,   0.5};
 
 ***
@@ -323,88 +323,88 @@ Note: By condition, we mean a combination of choice/instruscted, pre/post-inject
 
 ***
 
-**`lfp_tfa_cfg.compare.types`** - trial types to be included in the analysis
+**`lfp_decode_cfg.compare.types`** - trial types to be included in the analysis
  This field should be a vector of integers specifying the types to be analysed. 
  Entries should be same as one of the values available in the 'type' field in the input LFP data
  
 Examples (use any one): 
    
-       lfp_tfa_cfg.compare.types = [4]; % only analyse trials with type = 4
-       lfp_tfa_cfg.compare.types = [4, 2]; % analyse trials with type = 4 and type = 2 separately
-       lfp_tfa_cfg.compare.types = inf; % Ignore trial type (trials with any type value are combined)
+       lfp_decode_cfg.compare.types = [4]; % only analyse trials with type = 4
+       lfp_decode_cfg.compare.types = [4, 2]; % analyse trials with type = 4 and type = 2 separately
+       lfp_decode_cfg.compare.types = inf; % Ignore trial type (trials with any type value are combined)
 
 ***
 
-**`lfp_tfa_cfg.compare.effectors`** - effectors to be included in the analysis
+**`lfp_decode_cfg.compare.effectors`** - effectors to be included in the analysis
  This field should be a vector of integers specifying the effectors to be included in analysis. 
  Entries should be same as one of the type specified in the 'effector' field in the input LFP data
  
  Examples (use any one): 
  
-        lfp_tfa_cfg.compare.effectors = [4]; % analyse only trials with effector = 4 
-        lfp_tfa_cfg.compare.effectors = [4, 6]; % analyse trials with effector = 4 and effector = 6 separately  
-        lfp_tfa_cfg.compare.effectors = inf; % Ignore effector (trials with any effector value are combined)
+        lfp_decode_cfg.compare.effectors = [4]; % analyse only trials with effector = 4 
+        lfp_decode_cfg.compare.effectors = [4, 6]; % analyse trials with effector = 4 and effector = 6 separately  
+        lfp_decode_cfg.compare.effectors = inf; % Ignore effector (trials with any effector value are combined)
 
 ***
 
-**`lfp_tfa_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
+**`lfp_decode_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
 
 Examples (use any one):
 
-        lfp_tfa_cfg.compare.choice_trials = 0;  % analyse only instructed trials
-        lfp_tfa_cfg.compare.choice_trials = 1;  %analyse only choice trials
-        lfp_tfa_cfg.compare.choice_trials = [0, 1]; %analyse choice and instructed trials separately
-        lfp_tfa_cfg.compare.choice_trials = inf; %ignore choice (both choice and instructed trials are combined)
+        lfp_decode_cfg.compare.choice_trials = 0;  % analyse only instructed trials
+        lfp_decode_cfg.compare.choice_trials = 1;  %analyse only choice trials
+        lfp_decode_cfg.compare.choice_trials = [0, 1]; %analyse choice and instructed trials separately
+        lfp_decode_cfg.compare.choice_trials = inf; %ignore choice (both choice and instructed trials are combined)
 
 ***
 
-**`lfp_tfa_cfg.compare.reach_hands`** - reach hands to be included for analysis. This field can contain only values 'R', 'L' or 'any'. 
+**`lfp_decode_cfg.compare.reach_hands`** - reach hands to be included for analysis. This field can contain only values 'R', 'L' or 'any'. 
 
 Examples (use any one): 
 
-        lfp_tfa_cfg.compare.reach_hands = {'L'}; %include only those trials in which reach hand is left  
-        lfp_tfa_cfg.compare.reach_hands = {'R'}; %include only those trials in which reach hand is right
-        lfp_tfa_cfg.compare.reach_hands = {'L', 'R'}; %analyse the trials in which reach hand is left and right separately
-        lfp_tfa_cfg.compare.reach_hands = {'any'}; %ignore hand label (trial with any hand label is combined)
+        lfp_decode_cfg.compare.reach_hands = {'L'}; %include only those trials in which reach hand is left  
+        lfp_decode_cfg.compare.reach_hands = {'R'}; %include only those trials in which reach hand is right
+        lfp_decode_cfg.compare.reach_hands = {'L', 'R'}; %analyse the trials in which reach hand is left and right separately
+        lfp_decode_cfg.compare.reach_hands = {'any'}; %ignore hand label (trial with any hand label is combined)
 
 ***
 
-**`lfp_tfa_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be inf or a cell array that contain only values 'R', 'L', or 'any'.
+**`lfp_decode_cfg.compare.reach_spaces`** - reach space to be included for analysis. This field should be inf or a cell array that contain only values 'R', 'L', or 'any'.
 
  Examples:
  
-        lfp_tfa_cfg.compare.reach_spaces = {'L'}; %include only those trials in which acquired target is on left  
-        lfp_tfa_cfg.compare.reach_spaces = {'R'}; %include only those trials in which acquired target is on right  
-        lfp_tfa_cfg.compare.reach_spaces = {'L', 'R'}; %analyse the trials in which acquired target is on left and on right separately 
-        lfp_tfa_cfg.compare.reach_spaces = {'any'}; %ignore space label (trial with any acquired target position is combined)
+        lfp_decode_cfg.compare.reach_spaces = {'L'}; %include only those trials in which acquired target is on left  
+        lfp_decode_cfg.compare.reach_spaces = {'R'}; %include only those trials in which acquired target is on right  
+        lfp_decode_cfg.compare.reach_spaces = {'L', 'R'}; %analyse the trials in which acquired target is on left and on right separately 
+        lfp_decode_cfg.compare.reach_spaces = {'any'}; %ignore space label (trial with any acquired target position is combined)
 
 ***
 
-**`lfp_tfa_cfg.compare.exclude_handspace`** - hand space combinations to be excluded from analysis. This field should be a cell array with each element containing the hand and space label to be excluded. If no hand-space conditions are to be excluded, leave empty
+**`lfp_decode_cfg.compare.exclude_handspace`** - hand space combinations to be excluded from analysis. This field should be a cell array with each element containing the hand and space label to be excluded. If no hand-space conditions are to be excluded, leave empty
 
  Examples (use any one):
 
-        lfp_tfa_cfg.compare.exclude_handspace = {'LR', 'RL'}; %exclude left hand right space and right hand left space trials
-        lfp_tfa_cfg.compare.exclude_handspace = {'LL', 'RR'}; %exclude left hand left space and right hand right space trials
-        lfp_tfa_cfg.compare.exclude_handspace = {'RL', 'RR'}; %exclude right hand left space and right hand right space trials
-        lfp_tfa_cfg.compare.exclude_handspace = {}; %no hand-space labels excluded from analysis
+        lfp_decode_cfg.compare.exclude_handspace = {'LR', 'RL'}; %exclude left hand right space and right hand left space trials
+        lfp_decode_cfg.compare.exclude_handspace = {'LL', 'RR'}; %exclude left hand left space and right hand right space trials
+        lfp_decode_cfg.compare.exclude_handspace = {'RL', 'RR'}; %exclude right hand left space and right hand right space trials
+        lfp_decode_cfg.compare.exclude_handspace = {}; %no hand-space labels excluded from analysis
 
 ***
 
-**`lfp_tfa_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be inf, 0, 1 or [0, 1]
+**`lfp_decode_cfg.compare.perturbations`** - perturbations to be included in the analysis. This field should be inf, 0, 1 or [0, 1]
 
  Examples (use any one):
 
-        lfp_tfa_cfg.compare.perturbations = 0; % analyse only pre-injection trials
-        lfp_tfa_cfg.compare.perturbations = 1; % analyse only post-injection trials
-        lfp_tfa_cfg.compare.perturbations = [0, 1]; % consider the pre-injection and post-injection trials separately
-        lfp_tfa_cfg.compare.perturbations = inf; % combine the trials with any perturbation value 
+        lfp_decode_cfg.compare.perturbations = 0; % analyse only pre-injection trials
+        lfp_decode_cfg.compare.perturbations = 1; % analyse only post-injection trials
+        lfp_decode_cfg.compare.perturbations = [0, 1]; % consider the pre-injection and post-injection trials separately
+        lfp_decode_cfg.compare.perturbations = inf; % combine the trials with any perturbation value 
 
 ***
 
 ## Settings for power spectrogram calculations, noise rejection, and baseline calculation
 
-If ´lfp_tfa_cfg.process_LFP´ is true, following fields are required for the calculation of power spectrograms, noise detection and baseline calculation
+If ´lfp_decode_cfg.process_LFP´ is true, following fields are required for the calculation of power spectrograms, noise detection and baseline calculation
 
 * lfp_decode_cfg.tfr.method
 * lfp_decode_cfg.tfr.foi
